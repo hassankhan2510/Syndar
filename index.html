@@ -19,7 +19,7 @@
     <!-- Navigation -->
     <nav class="navbar">
         <div class="nav-container">
-            <div class="logo">SYNDAR</div>
+            <img src="logo.svg" alt="SYNDAR" class="logo" style="height: 28px; width: auto; display:block;">
             <div class="nav-links">
                 <a href="#infrastructure">Architecture</a>
                 <a href="#ecosystem">Verticals</a>
@@ -117,21 +117,23 @@
             </div>
             
             <div class="cards-grid mt-large">
-                <div class="glass-card">
+                <div class="glass-card clickable-card" onclick="openModal('sat-modal')">
                     <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80" alt="Space" class="card-image">
                     <h3 class="card-title">Satellite Intelligence</h3>
                     <p class="card-desc"><strong>(Global Asset Verification)</strong> By interpreting radar interferometry from orbit, we provide independently verifiable asset tracking and intelligence for global markets.</p>
                 </div>
-                <div class="glass-card">
+                <div class="glass-card clickable-card" onclick="openModal('mine-modal')">
                     <img src="https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=800&q=80" alt="Mining" class="card-image">
                     <h3 class="card-title">MineGuard</h3>
                     <p class="card-desc"><strong>(Industrial Edge AI)</strong> We deploy federated neural networks on offline microcontrollers for millisecond-latency seismic hazard prediction deep inside underground mine shafts.</p>
                 </div>
-                <div class="glass-card">
-                    <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=800&q=80" alt="Education" class="card-image">
-                    <h3 class="card-title">Kinetiq Labs</h3>
-                    <p class="card-desc"><strong>(Global Education OS)</strong> The physical intelligence sandbox. We turn student iPads into live edge-AI and orbital mechanics simulators, teaching the next generation Physical AI.</p>
-                </div>
+                <a href="https://kinetiqlab.vercel.app/" style="text-decoration:none; color:inherit; display:block; height:100%;">
+                    <div class="glass-card clickable-card" style="height:100%;">
+                        <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=800&q=80" alt="Education" class="card-image">
+                        <h3 class="card-title">Kinetiq Labs</h3>
+                        <p class="card-desc"><strong>(Global Education OS)</strong> The physical intelligence sandbox. We turn student iPads into live edge-AI and orbital mechanics simulators, teaching the next generation Physical AI.</p>
+                    </div>
+                </a>
             </div>
         </div>
     </section>
@@ -140,7 +142,7 @@
     <footer id="contact" class="footer">
         <div class="container footer-content">
             <div class="footer-brand">
-                <div class="logo">SYNDAR</div>
+                <img src="logo.svg" alt="SYNDAR" class="logo" style="height: 28px; width: auto; display:block; margin-bottom:1rem;">
                 <p>The Intelligence Engine for the Physical World.</p>
             </div>
             <div class="footer-contact">
@@ -154,6 +156,47 @@
         </div>
     </footer>
 
+    <!-- Modals -->
+    <div class="modal-overlay" id="sat-modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('sat-modal')">&times;</button>
+            <h2 class="modal-title">Satellite Intelligence</h2>
+            <div class="modal-body">
+                <p><strong>The Opportunity:</strong> Institutional investors and global markets lack sovereign, independently verifiable data on physical assets and agricultural yields across the developing world.</p>
+                <p><strong>The Implementation:</strong> We ingest and process Sentinel-1 SAR (Synthetic Aperture Radar) interferometry from orbit. Because radar penetrates clouds and darkness, we provide continuous, highly accurate physical verification regardless of local reporting conditions.</p>
+                <p><strong>Status:</strong> Live revenue engine scaling across global diaspora and private equity markets.</p>
+            </div>
+            <a href="mailto:hassanventures.co@gmail.com?subject=Partnership%3A%20Satellite%20Intelligence" class="btn-primary" style="text-align:center; display:block;">Partner With Us</a>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="mine-modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('mine-modal')">&times;</button>
+            <h2 class="modal-title">MineGuard</h2>
+            <div class="modal-body">
+                <p><strong>The Opportunity:</strong> Underground mining operations are completely visually-denied environments where cloud-connected AI cannot survive, yet catastrophic seismic hazards cost billions.</p>
+                <p><strong>The Implementation:</strong> We deploy lightweight, federated neural networks directly onto offline microcontrollers. Our edge-native models process physical sensor data locally to predict seismic hazards with millisecond latency—without ever needing the cloud or optical cameras.</p>
+                <p><strong>Status:</strong> Ready for global industrial pilots. The ultimate edge-AI safety protocol.</p>
+            </div>
+            <a href="mailto:hassanventures.co@gmail.com?subject=Pilot%3A%20MineGuard" class="btn-primary" style="text-align:center; display:block;">Deploy MineGuard</a>
+        </div>
+    </div>
+
     <script src="script.js"></script>
+    <script>
+        function openModal(id) {
+            document.getElementById(id).classList.add('active');
+        }
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+        // Close on click outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal-overlay')) {
+                event.target.classList.remove('active');
+            }
+        }
+    </script>
 </body>
 </html>
